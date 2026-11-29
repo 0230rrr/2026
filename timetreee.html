@@ -34,6 +34,24 @@ button.danger:hover { background: rgba(168,80,60,0.1); border-color: #a8503c; }
 body.dark button.danger:hover { background: rgba(168,80,60,0.2); }
 button:hover { background: rgba(221,184,108,0.2); }
 body.dark button:hover { background: rgba(221,184,108,0.15); }
+.filter-section { margin-top: 0.5rem; padding: 1rem 0; border-top: 1px solid rgba(178,133,69,0.2); border-bottom: 1px solid rgba(178,133,69,0.2); }
+body.dark .filter-section { border-color: rgba(180,140,80,0.2); }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+.filter-row:last-child { margin-bottom: 0; }
+.filter-label { font-size: 0.7rem; letter-spacing: 0.15em; color: #947957; text-transform: uppercase; font-family: Georgia, serif; }
+body.dark .filter-label { color: #b09a7a; }
+.filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filter-buttons button { padding: 0.35rem 1rem; font-size: 0.75rem; border-radius: 1.5rem; }
+.filter-buttons button.active { background: rgba(221,184,108,0.45); border-color: #b9822e; font-weight: 600; }
+body.dark .filter-buttons button.active { background: rgba(221,184,108,0.25); border-color: #b9822e; }
+.custom-time-range { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.custom-time-range input { padding: 0.4rem 0.6rem; border: 1px solid rgba(178,133,69,0.4); border-radius: 6px; background: rgba(255,249,237,0.9); font-size: 0.75rem; color: #5b3d1d; }
+body.dark .custom-time-range input { background: rgba(50,44,34,0.9); border-color: rgba(180,140,80,0.4); color: #e8dcc8; }
+.tag-filter-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.tag-filter-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.7rem; border-radius: 1.5rem; font-size: 0.75rem; border: 1px solid rgba(178,133,69,0.4); background: transparent; cursor: pointer; color: #6d5437; transition: 0.15s; }
+body.dark .tag-filter-chip { border-color: rgba(180,140,80,0.4); color: #d8c8a8; }
+.tag-filter-chip.active { background: rgba(221,184,108,0.4); border-color: #b9822e; }
+body.dark .tag-filter-chip.active { background: rgba(221,184,108,0.25); border-color: #b9822e; }
 .event-list { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem; }
 .event-item { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 1rem; background: rgba(255,249,237,0.7); border-radius: 8px; border-left: 4px solid #b9822e; flex-wrap: wrap; transition: background .2s, border-color .2s; }
 body.dark .event-item { background: rgba(50,44,34,0.7); }
@@ -51,34 +69,20 @@ body.dark .event-item .ev-edit-input { background: rgba(50,44,34,0.95); border-c
 .event-item .ev-edit-input[type="color"] { padding: 0.1rem; width: 42px; height: 1.9rem; cursor: pointer; }
 .event-item .ev-edit-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; width: 100%; }
 .tag-management { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
-.tag-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem; border-radius: 2rem; font-size: 0.75rem; background: rgba(185,130,46,0.12); border: 1px solid rgba(185,130,46,0.3); color: #6d5437; }
-body.dark .tag-badge { background: rgba(221,184,108,0.12); border-color: rgba(180,140,80,0.3); color: #d8c8a8; }
-.tag-badge .tag-edit-input { width: 90px; padding: 0.15rem 0.4rem; font-size: 0.75rem; border-radius: 4px; border: 1px solid rgba(178,133,69,0.5); background: rgba(255,249,237,0.9); color: #5b3d1d; }
-body.dark .tag-badge .tag-edit-input { background: rgba(50,44,34,0.9); color: #e8dcc8; }
-.tag-badge button { padding: 0.1rem 0.5rem; font-size: 0.7rem; border-radius: 1rem; }
+.tag-item { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem; border-radius: 2rem; font-size: 0.75rem; background: rgba(185,130,46,0.12); border: 1px solid rgba(185,130,46,0.3); color: #6d5437; }
+body.dark .tag-item { background: rgba(221,184,108,0.12); border-color: rgba(180,140,80,0.3); color: #d8c8a8; }
+.tag-item .tag-name-readonly { padding: 0.1rem 0; }
+.tag-item .tag-name-input { width: 100px; padding: 0.15rem 0.4rem; font-size: 0.75rem; border-radius: 4px; border: 1px solid rgba(178,133,69,0.5); background: rgba(255,249,237,0.9); color: #5b3d1d; }
+body.dark .tag-item .tag-name-input { background: rgba(50,44,34,0.9); color: #e8dcc8; }
+.tag-item .tag-delete-btn { padding: 0.1rem 0.5rem; font-size: 0.7rem; border-radius: 1rem; }
 .toolbar { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.filter-label { font-size: 0.7rem; letter-spacing: 0.15em; color: #947957; text-transform: uppercase; font-family: Georgia, serif; }
-body.dark .filter-label { color: #b09a7a; }
 .custom-select { padding: 0.35rem 0.7rem; border-radius: 1.5rem; border: 1px solid rgba(178,133,69,0.4); background: rgba(255,249,237,0.9); font-family: "Noto Serif TC", serif; font-size: 0.75rem; color: #5b3d1d; outline: none; cursor: pointer; }
 body.dark .custom-select { background: rgba(50,44,34,0.9); border-color: rgba(180,140,80,0.4); color: #e8dcc8; }
-.tag-filter-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-.tag-filter-chip { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.2rem 0.7rem; border-radius: 1.5rem; font-size: 0.75rem; border: 1px solid rgba(178,133,69,0.4); background: transparent; cursor: pointer; color: #6d5437; transition: 0.15s; }
-body.dark .tag-filter-chip { border-color: rgba(180,140,80,0.4); color: #d8c8a8; }
-.tag-filter-chip.active { background: rgba(221,184,108,0.4); border-color: #b9822e; }
-body.dark .tag-filter-chip.active { background: rgba(221,184,108,0.25); border-color: #b9822e; }
 .toolbar-nav { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
 .nav-arrow { padding: 0.25rem 0.7rem; border-radius: 50%; font-size: 1rem; line-height: 1; }
 .toolbar-date { font-family: Georgia, serif; font-size: 0.78rem; color: #5b3d1d; min-width: 220px; text-align: center; }
 body.dark .toolbar-date { color: #e8dcc8; }
 .btn-today { padding: 0.35rem 0.9rem; font-size: 0.72rem; }
-.time-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
-.time-filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.time-filter-buttons button { padding: 0.35rem 1rem; font-size: 0.75rem; border-radius: 1.5rem; }
-.time-filter-buttons button.active { background: rgba(221,184,108,0.45); border-color: #b9822e; font-weight: 600; }
-body.dark .time-filter-buttons button.active { background: rgba(221,184,108,0.25); border-color: #b9822e; }
-.custom-time-range { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-.custom-time-range input { padding: 0.4rem 0.6rem; border: 1px solid rgba(178,133,69,0.4); border-radius: 6px; background: rgba(255,249,237,0.9); font-size: 0.75rem; color: #5b3d1d; }
-body.dark .custom-time-range input { background: rgba(50,44,34,0.9); border-color: rgba(180,140,80,0.4); color: #e8dcc8; }
 .timeline-wrap { overflow-x: auto; padding-bottom: 0.5rem; }
 .timeline-grid { display: grid; grid-template-columns: 70px 1fr; min-width: 700px; }
 .time-header { grid-column: 1 / -1; display: grid; grid-template-columns: 70px 1fr; margin-bottom: 0.4rem; }
@@ -119,12 +123,42 @@ body.dark .empty-state { color: #b09a7a; }
 <button class="primary" id="addBtn">新增事件</button>
 <button class="danger" id="clearAllBtn">清空所有事件</button>
 </div>
+
+<div class="filter-section">
+<div class="filter-row">
+<span class="filter-label">事件範圍</span>
+<div class="filter-buttons" id="eventTimeFilterButtons">
+<button data-preset="today">只展示今日事件</button>
+<button data-preset="past">只展示已過去事件</button>
+<button data-preset="todayFuture">只展示今日及未來事件</button>
+<button data-preset="all">展示全部</button>
+</div>
+</div>
+<div class="filter-row">
+<span class="filter-label">自訂區間</span>
+<div class="custom-time-range">
+<input type="datetime-local" id="eventCustomStart" step="60">
+<span>—</span>
+<input type="datetime-local" id="eventCustomEnd" step="60">
+<button id="applyEventCustomRange">套用</button>
+</div>
+</div>
+<div class="filter-row">
+<span class="filter-label">標籤篩選</span>
+<div class="tag-filter-group" id="eventTagFilterGroup"></div>
+<button id="clearEventTagFilter" style="font-size:0.7rem; padding:0.25rem 0.8rem;">全部顯示</button>
+</div>
+</div>
+
 <div class="event-list" id="eventList"></div>
 </div>
 
 <div class="panel">
 <h1>標籤管理</h1>
 <div class="tag-management" id="tagManagement"></div>
+<div style="margin-bottom:1rem;">
+<button id="toggleTagEditMode">編輯標籤</button>
+</div>
 <div class="form-row">
 <div class="form-field" style="flex:1 1 200px;"><label>新增標籤</label><input type="text" id="newTagInput" placeholder="輸入標籤名稱..."></div>
 <div class="form-field" style="flex:0 0 auto; justify-content: flex-end;"><button class="primary" id="addTagBtn" style="margin-top:1.3rem;">新增標籤</button></div>
@@ -133,32 +167,11 @@ body.dark .empty-state { color: #b09a7a; }
 
 <div class="panel">
 <h1>時間軸</h1>
-
-<div class="time-filter-row">
-<span class="filter-label">事件範圍</span>
-<div class="time-filter-buttons" id="timeFilterButtons">
-<button data-preset="today">只展示今日事件</button>
-<button data-preset="past">只展示已過去事件</button>
-<button data-preset="todayFuture">只展示今日及未來事件</button>
-<button data-preset="all">展示全部</button>
+<div class="toolbar" style="margin-bottom:0.8rem;">
+<span class="filter-label">標籤選擇</span>
+<div class="tag-filter-group" id="timelineTagFilterGroup"></div>
+<button id="clearTimelineTagFilter" style="font-size:0.7rem; padding:0.25rem 0.8rem;">全部顯示</button>
 </div>
-</div>
-<div class="time-filter-row">
-<span class="filter-label">自訂區間</span>
-<div class="custom-time-range">
-<input type="datetime-local" id="customStart" step="60">
-<span>—</span>
-<input type="datetime-local" id="customEnd" step="60">
-<button id="applyCustomRange">套用</button>
-</div>
-</div>
-
-<div class="toolbar" style="margin-bottom:0.5rem;">
-<span class="filter-label">標籤篩選</span>
-<div class="tag-filter-group" id="tagFilterGroup"></div>
-<button id="clearTagFilter" style="font-size:0.7rem; padding:0.25rem 0.8rem;">全部顯示</button>
-</div>
-
 <div class="toolbar">
 <span class="filter-label">範圍</span>
 <select id="rangeSelect" class="custom-select">
@@ -206,8 +219,9 @@ const OLD_STORAGE_EVENTS = 'range_timeline_events_v1';
 const STORAGE_EVENTS = 'range_timeline_events_v2';
 const STORAGE_TAGS = 'range_timeline_tags_v2';
 const STORAGE_THEME = 'range_timeline_theme';
-const STORAGE_TIME_FILTER = 'range_timeline_timefilter_v2';
-const STORAGE_TAG_FILTER = 'range_timeline_tagfilter_v2';
+const STORAGE_EVENT_TIME_FILTER = 'range_timeline_event_timefilter_v3';
+const STORAGE_EVENT_TAG_FILTER = 'range_timeline_event_tagfilter_v3';
+const STORAGE_TIMELINE_TAG_FILTER = 'range_timeline_timeline_tagfilter_v3';
 const STORAGE_VIEW_SETTINGS = 'range_timeline_view_v2';
 
 let events = [];
@@ -215,11 +229,13 @@ let tags = [];
 let anchor = new Date();
 let rangeHours = 24;
 let tickMinutes = 60;
-let timeFilterMode = 'all';
-let customStart = null;
-let customEnd = null;
-let selectedTagIds = [];
+let eventTimeFilterMode = 'all';
+let eventCustomStart = null;
+let eventCustomEnd = null;
+let eventSelectedTagIds = [];
+let timelineSelectedTagIds = [];
 let editingId = null;
+let tagEditMode = false;
 
 function generateId() { return Date.now() + Math.random().toString(36).substring(2, 9); }
 function escapeHtml(text) { const div = document.createElement('div'); div.textContent = text == null ? '' : text; return div.innerHTML; }
@@ -275,32 +291,40 @@ if (!tags || tags.length === 0) { tags = [{ id: 'tag_default', name: '默認' }]
 }
 function saveTags() { localStorage.setItem(STORAGE_TAGS, JSON.stringify(tags)); }
 
-function loadTimeFilter() {
+function loadEventTimeFilter() {
 try {
-const raw = localStorage.getItem(STORAGE_TIME_FILTER);
+const raw = localStorage.getItem(STORAGE_EVENT_TIME_FILTER);
 if (raw) {
 const data = JSON.parse(raw);
-timeFilterMode = data.mode || 'all';
-customStart = data.customStart ? new Date(data.customStart) : null;
-customEnd = data.customEnd ? new Date(data.customEnd) : null;
+eventTimeFilterMode = data.mode || 'all';
+eventCustomStart = data.customStart ? new Date(data.customStart) : null;
+eventCustomEnd = data.customEnd ? new Date(data.customEnd) : null;
 }
 } catch(e) {}
 }
-function saveTimeFilter() {
-localStorage.setItem(STORAGE_TIME_FILTER, JSON.stringify({
-mode: timeFilterMode,
-customStart: customStart ? customStart.toISOString() : null,
-customEnd: customEnd ? customEnd.toISOString() : null
+function saveEventTimeFilter() {
+localStorage.setItem(STORAGE_EVENT_TIME_FILTER, JSON.stringify({
+mode: eventTimeFilterMode,
+customStart: eventCustomStart ? eventCustomStart.toISOString() : null,
+customEnd: eventCustomEnd ? eventCustomEnd.toISOString() : null
 }));
 }
 
-function loadTagFilter() {
+function loadEventTagFilter() {
 try {
-const raw = localStorage.getItem(STORAGE_TAG_FILTER);
-if (raw) selectedTagIds = JSON.parse(raw) || [];
-} catch(e) { selectedTagIds = []; }
+const raw = localStorage.getItem(STORAGE_EVENT_TAG_FILTER);
+if (raw) eventSelectedTagIds = JSON.parse(raw) || [];
+} catch(e) { eventSelectedTagIds = []; }
 }
-function saveTagFilter() { localStorage.setItem(STORAGE_TAG_FILTER, JSON.stringify(selectedTagIds)); }
+function saveEventTagFilter() { localStorage.setItem(STORAGE_EVENT_TAG_FILTER, JSON.stringify(eventSelectedTagIds)); }
+
+function loadTimelineTagFilter() {
+try {
+const raw = localStorage.getItem(STORAGE_TIMELINE_TAG_FILTER);
+if (raw) timelineSelectedTagIds = JSON.parse(raw) || [];
+} catch(e) { timelineSelectedTagIds = []; }
+}
+function saveTimelineTagFilter() { localStorage.setItem(STORAGE_TIMELINE_TAG_FILTER, JSON.stringify(timelineSelectedTagIds)); }
 
 function loadViewSettings() {
 try {
@@ -333,64 +357,75 @@ const container = document.getElementById('tagManagement');
 if (tags.length === 0) { container.innerHTML = '<div class="empty-state" style="padding:0.5rem;">尚無標籤，請新增。</div>'; return; }
 let html = '';
 tags.forEach(tag => {
-html += `<div class="tag-badge" data-tag-id="${tag.id}">
-<span class="tag-name-text">${escapeHtml(tag.name)}</span>
-<input class="tag-edit-input" type="text" value="${escapeHtml(tag.name)}" style="display:none;" data-tag-id="${tag.id}">
-<button class="tag-edit-btn" data-tag-id="${tag.id}">編輯</button>
-<button class="tag-save-btn" data-tag-id="${tag.id}" style="display:none;">儲存</button>
-<button class="tag-cancel-btn" data-tag-id="${tag.id}" style="display:none;">取消</button>
+if (tagEditMode) {
+html += `<div class="tag-item" data-tag-id="${tag.id}">
+<input class="tag-name-input" type="text" value="${escapeHtml(tag.name)}" data-tag-id="${tag.id}">
 <button class="danger tag-delete-btn" data-tag-id="${tag.id}">刪除</button>
 </div>`;
+} else {
+html += `<div class="tag-item" data-tag-id="${tag.id}">
+<span class="tag-name-readonly">${escapeHtml(tag.name)}</span>
+</div>`;
+}
 });
 container.innerHTML = html;
+document.getElementById('toggleTagEditMode').textContent = tagEditMode ? '完成' : '編輯標籤';
 }
+
+document.getElementById('toggleTagEditMode').addEventListener('click', function() {
+if (tagEditMode) {
+const inputs = document.querySelectorAll('.tag-name-input');
+for (const input of inputs) {
+const tagId = input.dataset.tagId;
+const newName = input.value.trim();
+const tag = tags.find(t => t.id === tagId);
+if (!tag) continue;
+if (!newName) { alert('標籤名稱不能為空'); return; }
+if (tags.some(t => t.id !== tagId && t.name === newName)) { alert('已有同名標籤：' + newName); return; }
+}
+inputs.forEach(input => {
+const tagId = input.dataset.tagId;
+const newName = input.value.trim();
+const tag = tags.find(t => t.id === tagId);
+if (tag) tag.name = newName;
+});
+saveTags();
+tagEditMode = false;
+renderTagManagement();
+refreshTagSelects();
+renderEventTagFilterChips();
+renderTimelineTagFilterChips();
+renderEventList();
+renderTimeline();
+} else {
+tagEditMode = true;
+renderTagManagement();
+}
+});
 
 document.getElementById('tagManagement').addEventListener('click', function(e) {
 const target = e.target;
+if (!target.classList.contains('tag-delete-btn')) return;
+if (!tagEditMode) return;
 const tagId = target.dataset.tagId;
-if (!tagId) return;
-if (target.classList.contains('tag-edit-btn')) {
-const badge = target.closest('.tag-badge');
-badge.querySelector('.tag-name-text').style.display = 'none';
-badge.querySelector('.tag-edit-input').style.display = 'inline-block';
-badge.querySelector('.tag-edit-btn').style.display = 'none';
-badge.querySelector('.tag-save-btn').style.display = 'inline-block';
-badge.querySelector('.tag-cancel-btn').style.display = 'inline-block';
-badge.querySelector('.tag-delete-btn').style.display = 'none';
-badge.querySelector('.tag-edit-input').focus();
-} else if (target.classList.contains('tag-save-btn')) {
-const badge = target.closest('.tag-badge');
-const input = badge.querySelector('.tag-edit-input');
-const newName = input.value.trim();
-if (!newName) { alert('標籤名稱不能為空'); return; }
 const tag = tags.find(t => t.id === tagId);
 if (!tag) return;
-if (tags.some(t => t.id !== tagId && t.name === newName)) { alert('已有同名標籤'); return; }
-tag.name = newName;
-saveTags();
-renderTagManagement();
-refreshTagSelects();
-renderTagFilterChips();
-renderEventList();
-} else if (target.classList.contains('tag-cancel-btn')) {
-renderTagManagement();
-} else if (target.classList.contains('tag-delete-btn')) {
-const tag = tags.find(t => t.id === tagId);
-if (!tag) return;
-if (tags.length <= 1) { alert('至少保留一個標籤（默認標籤不可刪除，可重新命名）'); return; }
+if (tags.length <= 1) { alert('至少保留一個標籤'); return; }
 if (!confirm(`確定刪除標籤「${tag.name}」？\n所有使用此標籤的事件將變為「默認」標籤。`)) return;
 const defaultTag = tags.find(t => t.id !== tagId) || tags[0];
 events.forEach(ev => { if (ev.tag === tagId) ev.tag = defaultTag.id; });
 saveEvents();
 tags = tags.filter(t => t.id !== tagId);
 saveTags();
-selectedTagIds = selectedTagIds.filter(id => id !== tagId);
-saveTagFilter();
+eventSelectedTagIds = eventSelectedTagIds.filter(id => id !== tagId);
+saveEventTagFilter();
+timelineSelectedTagIds = timelineSelectedTagIds.filter(id => id !== tagId);
+saveTimelineTagFilter();
 renderTagManagement();
 refreshTagSelects();
-renderTagFilterChips();
+renderEventTagFilterChips();
+renderTimelineTagFilterChips();
 renderAll();
-}
 });
 
 document.getElementById('addTagBtn').addEventListener('click', function() {
@@ -403,58 +438,88 @@ saveTags();
 input.value = '';
 renderTagManagement();
 refreshTagSelects();
-renderTagFilterChips();
+renderEventTagFilterChips();
+renderTimelineTagFilterChips();
 });
 
-function renderTagFilterChips() {
-const container = document.getElementById('tagFilterGroup');
+function renderEventTagFilterChips() {
+const container = document.getElementById('eventTagFilterGroup');
 if (tags.length === 0) { container.innerHTML = ''; return; }
 let html = '';
 tags.forEach(tag => {
-const active = selectedTagIds.includes(tag.id);
+const active = eventSelectedTagIds.includes(tag.id);
 html += `<span class="tag-filter-chip ${active ? 'active' : ''}" data-tag-id="${tag.id}">${escapeHtml(tag.name)}</span>`;
 });
 container.innerHTML = html;
 }
 
-document.getElementById('tagFilterGroup').addEventListener('click', function(e) {
+function renderTimelineTagFilterChips() {
+const container = document.getElementById('timelineTagFilterGroup');
+if (tags.length === 0) { container.innerHTML = ''; return; }
+let html = '';
+tags.forEach(tag => {
+const active = timelineSelectedTagIds.includes(tag.id);
+html += `<span class="tag-filter-chip ${active ? 'active' : ''}" data-tag-id="${tag.id}">${escapeHtml(tag.name)}</span>`;
+});
+container.innerHTML = html;
+}
+
+document.getElementById('eventTagFilterGroup').addEventListener('click', function(e) {
 const chip = e.target.closest('.tag-filter-chip');
 if (!chip) return;
 const tagId = chip.dataset.tagId;
-if (selectedTagIds.includes(tagId)) selectedTagIds = selectedTagIds.filter(id => id !== tagId);
-else selectedTagIds.push(tagId);
-saveTagFilter();
-renderTagFilterChips();
+if (eventSelectedTagIds.includes(tagId)) eventSelectedTagIds = eventSelectedTagIds.filter(id => id !== tagId);
+else eventSelectedTagIds.push(tagId);
+saveEventTagFilter();
+renderEventTagFilterChips();
 renderEventList();
 });
 
-document.getElementById('clearTagFilter').addEventListener('click', function() {
-selectedTagIds = [];
-saveTagFilter();
-renderTagFilterChips();
+document.getElementById('clearEventTagFilter').addEventListener('click', function() {
+eventSelectedTagIds = [];
+saveEventTagFilter();
+renderEventTagFilterChips();
 renderEventList();
+});
+
+document.getElementById('timelineTagFilterGroup').addEventListener('click', function(e) {
+const chip = e.target.closest('.tag-filter-chip');
+if (!chip) return;
+const tagId = chip.dataset.tagId;
+if (timelineSelectedTagIds.includes(tagId)) timelineSelectedTagIds = timelineSelectedTagIds.filter(id => id !== tagId);
+else timelineSelectedTagIds.push(tagId);
+saveTimelineTagFilter();
+renderTimelineTagFilterChips();
+renderTimeline();
+});
+
+document.getElementById('clearTimelineTagFilter').addEventListener('click', function() {
+timelineSelectedTagIds = [];
+saveTimelineTagFilter();
+renderTimelineTagFilterChips();
+renderTimeline();
 });
 
 function getTodayStart() { const d = new Date(); d.setHours(0,0,0,0); return d; }
 function getTodayEnd() { const d = new Date(); d.setHours(23,59,59,999); return d; }
 
-function getFilteredTimeRange() {
+function getEventTimeRange() {
 const now = new Date();
-if (timeFilterMode === 'today') return { start: getTodayStart(), end: getTodayEnd() };
-if (timeFilterMode === 'past') return { start: new Date(0), end: now };
-if (timeFilterMode === 'todayFuture') return { start: getTodayStart(), end: new Date(8640000000000000) };
-if (timeFilterMode === 'custom' && customStart && customEnd) return { start: customStart, end: customEnd };
+if (eventTimeFilterMode === 'today') return { start: getTodayStart(), end: getTodayEnd() };
+if (eventTimeFilterMode === 'past') return { start: new Date(0), end: now };
+if (eventTimeFilterMode === 'todayFuture') return { start: getTodayStart(), end: new Date(8640000000000000) };
+if (eventTimeFilterMode === 'custom' && eventCustomStart && eventCustomEnd) return { start: eventCustomStart, end: eventCustomEnd };
 return { start: new Date(0), end: new Date(8640000000000000) };
 }
 
 function getFilteredEvents() {
-const timeRange = getFilteredTimeRange();
+const timeRange = getEventTimeRange();
 return events.filter(ev => {
 const evStart = new Date(ev.start);
 const evEnd = new Date(ev.end);
 if (isNaN(evStart.getTime()) || isNaN(evEnd.getTime())) return false;
 if (evEnd < timeRange.start || evStart > timeRange.end) return false;
-if (selectedTagIds.length > 0 && !selectedTagIds.includes(ev.tag)) return false;
+if (eventSelectedTagIds.length > 0 && !eventSelectedTagIds.includes(ev.tag)) return false;
 return true;
 });
 }
@@ -589,8 +654,13 @@ const leftPct = ((now.getTime() - start.getTime()) / rangeMs) * 100;
 html += '<div class="now-line" style="left:' + leftPct + '%;"></div>';
 }
 
+const timelineFiltered = events.filter(ev => {
+if (timelineSelectedTagIds.length > 0 && !timelineSelectedTagIds.includes(ev.tag)) return false;
+return true;
+});
+
 const visible = [];
-events.forEach(ev => {
+timelineFiltered.forEach(ev => {
 const evStart = new Date(ev.start);
 const evEnd = new Date(ev.end);
 if (isNaN(evStart.getTime()) || isNaN(evEnd.getTime())) return;
@@ -622,26 +692,28 @@ grid.innerHTML = html;
 function renderAll() {
 renderEventList();
 renderTimeline();
-renderTagFilterChips();
+renderEventTagFilterChips();
+renderTimelineTagFilterChips();
 }
 
-function updateTimeFilterUI() {
-document.querySelectorAll('#timeFilterButtons button').forEach(btn => {
-btn.classList.toggle('active', btn.dataset.preset === timeFilterMode);
+function updateEventTimeFilterUI() {
+document.querySelectorAll('#eventTimeFilterButtons button').forEach(btn => {
+btn.classList.toggle('active', btn.dataset.preset === eventTimeFilterMode);
 });
-const customStartInput = document.getElementById('customStart');
-const customEndInput = document.getElementById('customEnd');
-if (timeFilterMode === 'custom' && customStart && customEnd) {
-customStartInput.value = `${customStart.getFullYear()}-${pad(customStart.getMonth()+1)}-${pad(customStart.getDate())}T${pad(customStart.getHours())}:${pad(customStart.getMinutes())}`;
-customEndInput.value = `${customEnd.getFullYear()}-${pad(customEnd.getMonth()+1)}-${pad(customEnd.getDate())}T${pad(customEnd.getHours())}:${pad(customEnd.getMinutes())}`;
+const customStartInput = document.getElementById('eventCustomStart');
+const customEndInput = document.getElementById('eventCustomEnd');
+if (eventTimeFilterMode === 'custom' && eventCustomStart && eventCustomEnd) {
+customStartInput.value = `${eventCustomStart.getFullYear()}-${pad(eventCustomStart.getMonth()+1)}-${pad(eventCustomStart.getDate())}T${pad(eventCustomStart.getHours())}:${pad(eventCustomStart.getMinutes())}`;
+customEndInput.value = `${eventCustomEnd.getFullYear()}-${pad(eventCustomEnd.getMonth()+1)}-${pad(eventCustomEnd.getDate())}T${pad(eventCustomEnd.getHours())}:${pad(eventCustomEnd.getMinutes())}`;
 }
 }
 
 function init() {
 loadTags();
 migrateAndLoadEvents();
-loadTimeFilter();
-loadTagFilter();
+loadEventTimeFilter();
+loadEventTagFilter();
+loadTimelineTagFilter();
 loadViewSettings();
 
 const savedTheme = localStorage.getItem(STORAGE_THEME);
@@ -655,8 +727,9 @@ document.getElementById('evEnd').value = `${endInit.getFullYear()}-${pad(endInit
 
 refreshTagSelects();
 renderTagManagement();
-renderTagFilterChips();
-updateTimeFilterUI();
+renderEventTagFilterChips();
+renderTimelineTagFilterChips();
+updateEventTimeFilterUI();
 
 document.getElementById('rangeSelect').value = rangeHours;
 document.getElementById('tickSelect').value = tickMinutes;
@@ -694,28 +767,28 @@ renderTimeline();
 });
 document.getElementById('tlToday').addEventListener('click', function() { anchor = new Date(); renderTimeline(); });
 
-document.querySelectorAll('#timeFilterButtons button').forEach(btn => {
+document.querySelectorAll('#eventTimeFilterButtons button').forEach(btn => {
 btn.addEventListener('click', function() {
-timeFilterMode = this.dataset.preset;
-saveTimeFilter();
-updateTimeFilterUI();
+eventTimeFilterMode = this.dataset.preset;
+saveEventTimeFilter();
+updateEventTimeFilterUI();
 renderEventList();
 });
 });
 
-document.getElementById('applyCustomRange').addEventListener('click', function() {
-const startVal = document.getElementById('customStart').value;
-const endVal = document.getElementById('customEnd').value;
+document.getElementById('applyEventCustomRange').addEventListener('click', function() {
+const startVal = document.getElementById('eventCustomStart').value;
+const endVal = document.getElementById('eventCustomEnd').value;
 if (!startVal || !endVal) { alert('請選擇開始與結束時間'); return; }
 const s = new Date(startVal);
 const e = new Date(endVal);
 if (isNaN(s.getTime()) || isNaN(e.getTime())) { alert('時間格式錯誤'); return; }
 if (s >= e) { alert('結束時間必須晚於開始時間'); return; }
-timeFilterMode = 'custom';
-customStart = s;
-customEnd = e;
-saveTimeFilter();
-updateTimeFilterUI();
+eventTimeFilterMode = 'custom';
+eventCustomStart = s;
+eventCustomEnd = e;
+saveEventTimeFilter();
+updateEventTimeFilterUI();
 renderEventList();
 });
 
