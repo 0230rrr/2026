@@ -208,29 +208,29 @@
 
 <script>
 (function() {
-  // ---------- 狀態 ----------
+  // ---------- 存儲鍵 ----------
+  // 舊鍵（用戶之前已存儲資料）
+  const OLD_STORAGE_EVENTS = 'range_timeline_events_v1';
+  const OLD_STORAGE_THEME = 'range_timeline_theme';
+  // 新鍵
   const STORAGE_EVENTS = 'range_timeline_events_v2';
   const STORAGE_TAGS = 'range_timeline_tags_v2';
-  const STORAGE_THEME = 'range_timeline_theme';
+  const STORAGE_THEME = 'range_timeline_theme'; // 主題鍵沿用
   const STORAGE_TIME_FILTER = 'range_timeline_timefilter_v2';
   const STORAGE_TAG_FILTER = 'range_timeline_tagfilter_v2';
   const STORAGE_VIEW_SETTINGS = 'range_timeline_view_v2';
 
-  let events = [];          // { id, title, start, end, color, tag }
-  let tags = [];            // [{ id, name }]
+  let events = [];
+  let tags = [];
   let anchor = new Date();
   let rangeHours = 24;
   let tickMinutes = 60;
 
-  // 時間篩選模式: 'all' | 'today' | 'past' | 'todayFuture' | 'custom'
   let timeFilterMode = 'all';
-  let customStart = null;   // Date or null
+  let customStart = null;
   let customEnd = null;
 
-  // 標籤篩選: 選中的 tag id 陣列 (空陣列 = 全部顯示)
   let selectedTagIds = [];
-
-  // 編輯狀態
   let editingId = null;
 
   // ---------- 工具 ----------
@@ -252,20 +252,51 @@
     return luminance > 0.6 ? '#3a2a14' : '#fff9ed';
   }
   function getTagById(id) { return tags.find(t => t.id === id) || null; }
-  function getTagName(id) { const t = getTagById(id); return t ? t.name : '未知標籤'; }
+  function getTagName(id) { const t = getTagById(id); return t ? t.name : '默認'; }
 
-  // ---------- 存儲 ----------
-  function loadEvents() {
+  // ---------- 資料遷移 & 載入 ----------
+  function migrateAndLoadEvents() {
+    let loaded = false;
+    // 先嘗試載入新版本
     try {
-      const raw = localStorage.getItem(STORAGE_EVENTS);
-      if (raw) events = JSON.parse(raw);
-    } catch(e) { events = []; }
-    events = events.map(ev => ({
+      const rawNew = localStorage.getItem(STORAGE_EVENTS);
+      if (rawNew) {
+        events = JSON.parse(rawNew);
+        loaded = true;
+      }
+    } catch(e) {}
+
+    // 如果新版本沒有資料，嘗試從舊版本遷移
+    if (!loaded) {
+      try {
+        const rawOld = localStorage.getItem(OLD_STORAGE_EVENTS);
+        if (rawOld) {
+          const oldEvents = JSON.parse(rawOld);
+          if (Array.isArray(oldEvents) && oldEvents.length > 0) {
+            // 確保標籤已載入（此時 tags 應該已經初始化）
+            const defaultTagId = tags.length > 0 ? tags[0].id : 'tag_default';
+            events = oldEvents.map(ev => ({
+              ...ev,
+              color: ev.color || '#b9822e',
+              tag: ev.tag || defaultTagId
+            }));
+            saveEvents(); // 寫入新鍵
+          }
+        }
+      } catch(e) {}
+    }
+
+    // 最後清理：確保每個事件都有標籤
+    const defaultTagId = tags.length > 0 ? tags[0].id : 'tag_default';
+    events = (events || []).map(ev => ({
       ...ev,
       color: ev.color || '#b9822e',
-      tag: ev.tag || null
+      tag: ev.tag || defaultTagId
     }));
+    // 若 events 為空但舊鍵有資料且標籤剛好也空，已在上面處理
+    saveEvents();
   }
+
   function saveEvents() { localStorage.setItem(STORAGE_EVENTS, JSON.stringify(events)); }
 
   function loadTags() {
@@ -273,8 +304,8 @@
       const raw = localStorage.getItem(STORAGE_TAGS);
       if (raw) tags = JSON.parse(raw);
     } catch(e) { tags = []; }
-    if (tags.length === 0) {
-      // 初始化一個預設標籤
+    // 如果沒有標籤，建立預設標籤
+    if (!tags || tags.length === 0) {
       tags = [{ id: 'tag_default', name: '默認' }];
       saveTags();
     }
@@ -331,11 +362,9 @@
 
   // ---------- 標籤下拉刷新 ----------
   function refreshTagSelects() {
-    // 新增事件下拉
     const evTagSelect = document.getElementById('evTagSelect');
     const currentVal = evTagSelect.value;
     evTagSelect.innerHTML = tags.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
-    // 如果之前選中的標籤還存在則保留
     if (tags.some(t => t.id === currentVal)) evTagSelect.value = currentVal;
     else if (tags.length) evTagSelect.value = tags[0].id;
   }
@@ -361,7 +390,6 @@
     container.innerHTML = html;
   }
 
-  // 標籤編輯事件綁定（使用事件委託）
   document.getElementById('tagManagement').addEventListener('click', function(e) {
     const target = e.target;
     const tagId = target.dataset.tagId;
@@ -383,7 +411,6 @@
       if (!newName) { alert('標籤名稱不能為空'); return; }
       const tag = tags.find(t => t.id === tagId);
       if (!tag) return;
-      // 檢查重複
       if (tags.some(t => t.id !== tagId && t.name === newName)) {
         alert('已有同名標籤'); return;
       }
@@ -392,7 +419,7 @@
       renderTagManagement();
       refreshTagSelects();
       renderTagFilterChips();
-      renderEventList(); // 因為事件列表顯示標籤名稱
+      renderEventList();
     } else if (target.classList.contains('tag-cancel-btn')) {
       renderTagManagement();
     } else if (target.classList.contains('tag-delete-btn')) {
@@ -400,16 +427,13 @@
       if (!tag) return;
       if (tags.length <= 1) { alert('至少保留一個標籤（默認標籤不可刪除，可重新命名）'); return; }
       if (!confirm(`確定刪除標籤「${tag.name}」？\n所有使用此標籤的事件將變為「默認」標籤。`)) return;
-      // 將事件中此標籤替換為默認標籤
       const defaultTag = tags.find(t => t.id !== tagId) || tags[0];
       events.forEach(ev => {
         if (ev.tag === tagId) ev.tag = defaultTag.id;
       });
       saveEvents();
-      // 刪除標籤
       tags = tags.filter(t => t.id !== tagId);
       saveTags();
-      // 從篩選中移除
       selectedTagIds = selectedTagIds.filter(id => id !== tagId);
       saveTagFilter();
       renderTagManagement();
@@ -477,7 +501,6 @@
       const color = ev.color || '#b9822e';
       const tagName = getTagName(ev.tag);
       if (ev.id === editingId) {
-        // 編輯模式：下拉選標籤
         const tagOptions = tags.map(t => `<option value="${t.id}" ${ev.tag === t.id ? 'selected' : ''}>${escapeHtml(t.name)}</option>`).join('');
         html += `<div class="event-item editing" data-id="${ev.id}" style="border-left-color:${color};">
           <div class="ev-edit-row">
@@ -504,7 +527,6 @@
     container.innerHTML = html;
   }
 
-  // 全局函數供按鈕使用
   window.deleteEvent = function(id) { events = events.filter(ev => ev.id !== id); saveEvents(); renderAll(); };
   window.startEdit = function(id) { editingId = id; renderEventList(); };
   window.cancelEdit = function() { editingId = null; renderEventList(); };
@@ -521,11 +543,7 @@
     if (new Date(start) >= new Date(end)) { alert('結束時間必須晚於開始時間'); return; }
     const ev = events.find(e => e.id === id);
     if (!ev) return;
-    ev.title = title;
-    ev.start = start;
-    ev.end = end;
-    ev.tag = tagId;
-    ev.color = color;
+    ev.title = title; ev.start = start; ev.end = end; ev.tag = tagId; ev.color = color;
     editingId = null;
     saveEvents();
     renderAll();
@@ -549,42 +567,25 @@
   }
 
   // ---------- 時間範圍篩選 ----------
-  function getTodayStart() {
-    const d = new Date();
-    d.setHours(0,0,0,0);
-    return d;
-  }
-  function getTodayEnd() {
-    const d = new Date();
-    d.setHours(23,59,59,999);
-    return d;
-  }
+  function getTodayStart() { const d = new Date(); d.setHours(0,0,0,0); return d; }
+  function getTodayEnd() { const d = new Date(); d.setHours(23,59,59,999); return d; }
 
   function getFilteredTimeRange() {
     const now = new Date();
-    if (timeFilterMode === 'today') {
-      return { start: getTodayStart(), end: getTodayEnd() };
-    } else if (timeFilterMode === 'past') {
-      return { start: new Date(0), end: now };
-    } else if (timeFilterMode === 'todayFuture') {
-      return { start: getTodayStart(), end: new Date(8640000000000000) };
-    } else if (timeFilterMode === 'custom' && customStart && customEnd) {
-      return { start: customStart, end: customEnd };
-    }
-    // 'all'
+    if (timeFilterMode === 'today') return { start: getTodayStart(), end: getTodayEnd() };
+    if (timeFilterMode === 'past') return { start: new Date(0), end: now };
+    if (timeFilterMode === 'todayFuture') return { start: getTodayStart(), end: new Date(8640000000000000) };
+    if (timeFilterMode === 'custom' && customStart && customEnd) return { start: customStart, end: customEnd };
     return { start: new Date(0), end: new Date(8640000000000000) };
   }
 
-  // 根據時間篩選和標籤篩選，返回過濾後的事件
   function getFilteredEvents() {
     const timeRange = getFilteredTimeRange();
     return events.filter(ev => {
       const evStart = new Date(ev.start);
       const evEnd = new Date(ev.end);
       if (isNaN(evStart.getTime()) || isNaN(evEnd.getTime())) return false;
-      // 時間重疊判斷
       if (evEnd < timeRange.start || evStart > timeRange.end) return false;
-      // 標籤篩選
       if (selectedTagIds.length > 0 && !selectedTagIds.includes(ev.tag)) return false;
       return true;
     });
@@ -592,18 +593,10 @@
 
   // ---------- 時間軸渲染 ----------
   function formatCellLabel(cellStart, tickMinutes) {
-    if (tickMinutes >= 43200) {
-      return { main: `${cellStart.getFullYear()}年${cellStart.getMonth()+1}月`, sub: '' };
-    }
-    if (tickMinutes >= 10080) {
-      return { main: `${cellStart.getMonth()+1}/${cellStart.getDate()}`, sub: `第${Math.ceil(cellStart.getDate()/7)}週` };
-    }
-    if (tickMinutes >= 1440) {
-      return { main: `${cellStart.getMonth()+1}/${cellStart.getDate()}`, sub: `${cellStart.getFullYear()}` };
-    }
-    if (tickMinutes >= 60) {
-      return { main: `${pad(cellStart.getHours())}:${pad(cellStart.getMinutes())}`, sub: `${cellStart.getMonth()+1}/${cellStart.getDate()}` };
-    }
+    if (tickMinutes >= 43200) return { main: `${cellStart.getFullYear()}年${cellStart.getMonth()+1}月`, sub: '' };
+    if (tickMinutes >= 10080) return { main: `${cellStart.getMonth()+1}/${cellStart.getDate()}`, sub: `第${Math.ceil(cellStart.getDate()/7)}週` };
+    if (tickMinutes >= 1440) return { main: `${cellStart.getMonth()+1}/${cellStart.getDate()}`, sub: `${cellStart.getFullYear()}` };
+    if (tickMinutes >= 60) return { main: `${pad(cellStart.getHours())}:${pad(cellStart.getMinutes())}`, sub: `${cellStart.getMonth()+1}/${cellStart.getDate()}` };
     return { main: `${pad(cellStart.getHours())}:${pad(cellStart.getMinutes())}`, sub: '' };
   }
 
@@ -655,9 +648,7 @@
       html += '<div class="now-line" style="left:' + leftPct + '%;"></div>';
     }
 
-    // 獲取過濾後的事件（時間 + 標籤）
     const filtered = getFilteredEvents();
-    // 再根據當前視圖範圍過濾一次
     const visible = [];
     filtered.forEach(ev => {
       const evStart = new Date(ev.start);
@@ -688,11 +679,10 @@
     grid.innerHTML = html;
   }
 
-  // ---------- 渲染全部 ----------
   function renderAll() {
     renderEventList();
     renderTimeline();
-    renderTagFilterChips(); // 確保標籤篩選狀態更新
+    renderTagFilterChips();
   }
 
   // ---------- 時間篩選 UI 同步 ----------
@@ -700,48 +690,41 @@
     document.querySelectorAll('#timeFilterButtons button').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.preset === timeFilterMode);
     });
-    // 如果是自訂模式，填充輸入框
     const customStartInput = document.getElementById('customStart');
     const customEndInput = document.getElementById('customEnd');
     if (timeFilterMode === 'custom' && customStart && customEnd) {
       customStartInput.value = `${customStart.getFullYear()}-${pad(customStart.getMonth()+1)}-${pad(customStart.getDate())}T${pad(customStart.getHours())}:${pad(customStart.getMinutes())}`;
       customEndInput.value = `${customEnd.getFullYear()}-${pad(customEnd.getMonth()+1)}-${pad(customEnd.getDate())}T${pad(customEnd.getHours())}:${pad(customEnd.getMinutes())}`;
-    } else if (timeFilterMode !== 'custom') {
-      // 不清空，但可保留上次自訂值
     }
   }
 
-  // ---------- 初始化 & 事件綁定 ----------
+  // ---------- 初始化 ----------
   function init() {
-    // 載入存儲
+    // 先載入標籤（因為事件遷移需要標籤）
     loadTags();
-    loadEvents();
+    // 載入事件（含遷移）
+    migrateAndLoadEvents();
     loadTimeFilter();
     loadTagFilter();
     loadViewSettings();
 
-    // 主題
     const savedTheme = localStorage.getItem(STORAGE_THEME);
     if (savedTheme === 'dark') applyTheme(true);
 
-    // 設置初始日期時間輸入
     const now = new Date();
     now.setMinutes(Math.floor(now.getMinutes() / 30) * 30, 0, 0);
     document.getElementById('evStart').value = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
     const endInit = new Date(now.getTime() + 3600 * 1000);
     document.getElementById('evEnd').value = `${endInit.getFullYear()}-${pad(endInit.getMonth()+1)}-${pad(endInit.getDate())}T${pad(endInit.getHours())}:${pad(endInit.getMinutes())}`;
 
-    // 下拉選單初始化
     refreshTagSelects();
     renderTagManagement();
     renderTagFilterChips();
     updateTimeFilterUI();
 
-    // 範圍/刻度恢復
     document.getElementById('rangeSelect').value = rangeHours;
     document.getElementById('tickSelect').value = tickMinutes;
 
-    // 按鈕事件
     document.getElementById('addBtn').addEventListener('click', addEvent);
     document.getElementById('clearAllBtn').addEventListener('click', function() {
       if (events.length === 0) return;
@@ -752,7 +735,6 @@
       applyTheme(!document.body.classList.contains('dark'));
     });
 
-    // 範圍/刻度
     document.getElementById('rangeSelect').addEventListener('change', function() {
       rangeHours = parseInt(this.value, 10) || 24;
       saveViewSettings();
@@ -764,7 +746,6 @@
       renderTimeline();
     });
 
-    // 導航
     document.getElementById('tlPrev').addEventListener('click', function() {
       const stepMs = tickMinutes * 60 * 1000;
       anchor = new Date(anchor.getTime() - stepMs);
@@ -777,29 +758,18 @@
     });
     document.getElementById('tlToday').addEventListener('click', function() { anchor = new Date(); renderTimeline(); });
 
-    // 時間篩選按鈕
     document.querySelectorAll('#timeFilterButtons button').forEach(btn => {
       btn.addEventListener('click', function() {
         timeFilterMode = this.dataset.preset;
-        if (timeFilterMode !== 'custom') {
-          // 切換到非自訂時，可不清空自訂輸入，但模式改變
-        }
         saveTimeFilter();
         updateTimeFilterUI();
-        // 調整 anchor 讓視圖顯示合理範圍
-        if (timeFilterMode === 'today') {
-          anchor = getTodayStart();
-        } else if (timeFilterMode === 'todayFuture') {
-          anchor = getTodayStart();
-        } else if (timeFilterMode === 'past') {
-          anchor = new Date(new Date().getTime() - rangeHours * 3600 * 1000);
-        }
-        // 'all' 保持不變
+        if (timeFilterMode === 'today') anchor = getTodayStart();
+        else if (timeFilterMode === 'todayFuture') anchor = getTodayStart();
+        else if (timeFilterMode === 'past') anchor = new Date(new Date().getTime() - rangeHours * 3600 * 1000);
         renderTimeline();
       });
     });
 
-    // 自訂區間套用
     document.getElementById('applyCustomRange').addEventListener('click', function() {
       const startVal = document.getElementById('customStart').value;
       const endVal = document.getElementById('customEnd').value;
@@ -813,9 +783,7 @@
       customEnd = e;
       saveTimeFilter();
       updateTimeFilterUI();
-      // 將視圖範圍移動到自訂區間
       anchor = new Date(s.getTime());
-      // 自動設定 rangeHours 以顯示整個區間（至少顯示區間，可再調整）
       const diffHours = (e.getTime() - s.getTime()) / 3600000;
       const closest = [1,3,6,12,24,48,72,168,336,720].reduce((prev, curr) => Math.abs(curr - diffHours) < Math.abs(prev - diffHours) ? curr : prev);
       rangeHours = closest;
@@ -823,14 +791,9 @@
       renderTimeline();
     });
 
-    // 標籤篩選清除
-    // 已在前面綁定
-
-    // 初始渲染
     renderAll();
   }
 
-  // 啟動
   init();
 })();
 </script>
